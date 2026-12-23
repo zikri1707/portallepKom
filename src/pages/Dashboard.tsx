@@ -245,7 +245,7 @@ export const Dashboard: React.FC = () => {
           <h2 className="font-display text-lg font-bold text-[#0B1F3A] mb-4">
             Menu Akses Cepat
           </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
             <Link
               to="/infrastructure"
               className="p-4 rounded-xl border border-slate-200 hover:border-[#2563EB] hover:bg-slate-50 transition-all group"
@@ -255,7 +255,7 @@ export const Dashboard: React.FC = () => {
                 Peta Infrastruktur
               </p>
               <p className="text-xs text-slate-500 mt-1">
-                Cek inventaris &amp; grid 46 PC
+                Inventaris &amp; grid 46 PC
               </p>
             </Link>
 
@@ -265,23 +265,36 @@ export const Dashboard: React.FC = () => {
             >
               <Headphones className="w-6 h-6 text-[#06B6D4] mb-2" />
               <p className="font-display font-semibold text-sm text-[#0B1F3A] group-hover:text-[#2563EB]">
-                Buat Tiket Helpdesk
+                Tiket Helpdesk
               </p>
               <p className="text-xs text-slate-500 mt-1">
-                Laporkan gangguan &amp; eskalasi
+                Lapor gangguan &amp; eskalasi
               </p>
             </Link>
 
             <Link
-              to="/sla-security"
+              to="/sla"
+              className="p-4 rounded-xl border border-slate-200 hover:border-[#2563EB] hover:bg-slate-50 transition-all group"
+            >
+              <Clock className="w-6 h-6 text-[#F59E0B] mb-2" />
+              <p className="font-display font-semibold text-sm text-[#0B1F3A] group-hover:text-[#2563EB]">
+                SLA Layanan
+              </p>
+              <p className="text-xs text-slate-500 mt-1">
+                Target respons P1–P4
+              </p>
+            </Link>
+
+            <Link
+              to="/security"
               className="p-4 rounded-xl border border-slate-200 hover:border-[#2563EB] hover:bg-slate-50 transition-all group"
             >
               <ShieldCheck className="w-6 h-6 text-[#16A34A] mb-2" />
               <p className="font-display font-semibold text-sm text-[#0B1F3A] group-hover:text-[#2563EB]">
-                SLA &amp; Keamanan
+                Keamanan &amp; Kontinuitas
               </p>
               <p className="text-xs text-slate-500 mt-1">
-                Target SLA &amp; temuan keamanan
+                7 aspek keamanan &amp; backup
               </p>
             </Link>
           </div>

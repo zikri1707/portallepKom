@@ -2,6 +2,7 @@ import React from 'react';
 import { useParams, Link } from 'react-router-dom';
 import {
   ArrowLeft,
+  ArrowRight,
   Cpu,
   GitBranch,
   Clock,
@@ -16,7 +17,13 @@ import { StatusBadge } from '../components/StatusBadge';
 
 export const ServiceDetail: React.FC = () => {
   const { serviceId } = useParams<{ serviceId: string }>();
-  const service = SERVICES.find((s) => s.id === serviceId) || SERVICES[0];
+  const currentIndex = Math.max(
+    0,
+    SERVICES.findIndex((s) => s.id === serviceId)
+  );
+  const service = SERVICES[currentIndex] || SERVICES[0];
+  const prevService = currentIndex > 0 ? SERVICES[currentIndex - 1] : null;
+  const nextService = currentIndex < SERVICES.length - 1 ? SERVICES[currentIndex + 1] : null;
 
   return (
     <div className="space-y-6">
@@ -29,7 +36,7 @@ export const ServiceDetail: React.FC = () => {
           <span>Kembali ke Katalog Layanan</span>
         </Link>
 
-        {/* Pengalih Cepat */}
+        {/* Pengalih Satu per Satu */}
         <div className="flex flex-wrap items-center gap-1.5">
           {SERVICES.map((s) => (
             <Link
@@ -153,6 +160,31 @@ export const ServiceDetail: React.FC = () => {
               </table>
             </div>
           </section>
+
+          {/* Navigasi Layanan Sebelumnya / Berikutnya */}
+          <div className="flex items-center justify-between gap-4 pt-2">
+            {prevService ? (
+              <Link
+                to={`/services/${prevService.id}`}
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-slate-200 hover:border-[#2563EB] text-xs font-semibold text-[#0B1F3A] shadow-sm transition-colors"
+              >
+                <ArrowLeft className="w-4 h-4 text-[#2563EB]" />
+                <span>Sebelumnya: {prevService.id}</span>
+              </Link>
+            ) : (
+              <span />
+            )}
+
+            {nextService && (
+              <Link
+                to={`/services/${nextService.id}`}
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-slate-200 hover:border-[#2563EB] text-xs font-semibold text-[#0B1F3A] shadow-sm transition-colors"
+              >
+                <span>Berikutnya: {nextService.id}</span>
+                <ArrowRight className="w-4 h-4 text-[#2563EB]" />
+              </Link>
+            )}
+          </div>
         </div>
 
         {/* Panel Informasi Kanan */}

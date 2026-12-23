@@ -5,7 +5,8 @@ import { ServiceCatalog } from './pages/ServiceCatalog';
 import { ServiceDetail } from './pages/ServiceDetail';
 import { Infrastructure } from './pages/Infrastructure';
 import { Helpdesk } from './pages/Helpdesk';
-import { SlaAndSecurity } from './pages/SlaAndSecurity';
+import { SlaPage } from './pages/SlaPage';
+import { SecurityContinuity } from './pages/SecurityContinuity';
 import { AboutLaboratory } from './pages/AboutLaboratory';
 
 export function App() {
@@ -18,7 +19,9 @@ export function App() {
           <Route path="/services/:serviceId" element={<ServiceDetail />} />
           <Route path="/infrastructure" element={<Infrastructure />} />
           <Route path="/helpdesk" element={<Helpdesk />} />
-          <Route path="/sla-security" element={<SlaAndSecurity />} />
+          <Route path="/sla" element={<SlaPage />} />
+          <Route path="/security" element={<SecurityContinuity />} />
+          <Route path="/sla-security" element={<Navigate to="/sla" replace />} />
           <Route path="/about" element={<AboutLaboratory />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
