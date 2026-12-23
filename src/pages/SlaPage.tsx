@@ -1,7 +1,8 @@
 import React from 'react';
-import { Info, Clock } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Info, Clock, ShieldCheck, Server, Building2 } from 'lucide-react';
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Cell } from 'recharts';
-import { SLA_TIERS } from '../data/labData';
+import { SLA_TIERS, SURVEY_METADATA } from '../data/labData';
 
 const slaChartData = [
   { name: 'P1 Kritis', minutes: 5, color: '#DC2626' },
@@ -15,13 +16,13 @@ export const SlaPage: React.FC = () => {
     <div className="space-y-8">
       <div>
         <span className="font-mono text-xs font-semibold text-[#2563EB]">
-          Perjanjian Tingkat Layanan (Service Level Agreement)
+          Perjanjian Tingkat Layanan &amp; Informasi Lab
         </span>
         <h1 className="font-display text-3xl font-bold text-[#0B1F3A] mt-1">
-          Service Level Agreement (SLA)
+          SLA &amp; Informasi
         </h1>
         <p className="text-sm text-slate-600 mt-1">
-          Usulan target waktu respons dan penyelesaian gangguan berdasarkan tingkat prioritas layanan di Laboratorium Komputer F4112.
+          Usulan target waktu respons dan penyelesaian gangguan serta informasi operasional Laboratorium Komputer F4112.
         </p>
       </div>
 
@@ -128,6 +129,54 @@ export const SlaPage: React.FC = () => {
               </Bar>
             </BarChart>
           </ResponsiveContainer>
+        </div>
+      </section>
+
+      {/* Informasi Operasional & Tautan Terkait */}
+      <section className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div className="bg-white rounded-xl border border-slate-200 p-5 shadow-sm space-y-2">
+          <div className="flex items-center gap-2 text-[#2563EB] font-display font-bold text-sm">
+            <Clock className="w-4 h-4" />
+            <span>Jam Operasional Lab</span>
+          </div>
+          <p className="text-xs text-slate-600">{SURVEY_METADATA.operatingHours}</p>
+          <p className="text-xs text-slate-500">Survei: {SURVEY_METADATA.surveyDate}</p>
+        </div>
+
+        <Link
+          to="/security"
+          className="bg-white rounded-xl border border-slate-200 p-5 shadow-sm hover:border-[#2563EB] transition-colors space-y-1.5"
+        >
+          <div className="flex items-center gap-2 text-[#16A34A] font-display font-bold text-sm">
+            <ShieldCheck className="w-4 h-4" />
+            <span>Keamanan &amp; Kontinuitas</span>
+          </div>
+          <p className="text-xs text-slate-600">
+            Lihat evaluasi 7 aspek keamanan, firewall VM, dan status backup data.
+          </p>
+        </Link>
+
+        <div className="bg-white rounded-xl border border-slate-200 p-5 shadow-sm space-y-2">
+          <div className="flex items-center gap-2 text-[#0B1F3A] font-display font-bold text-sm">
+            <Building2 className="w-4 h-4 text-[#2563EB]" />
+            <span>Informasi Lab &amp; Aset</span>
+          </div>
+          <div className="flex flex-wrap gap-2 pt-1">
+            <Link
+              to="/about"
+              className="text-xs font-semibold text-[#2563EB] hover:underline inline-flex items-center gap-1"
+            >
+              <span>Tentang Lab</span>
+            </Link>
+            <span className="text-slate-300">•</span>
+            <Link
+              to="/infrastructure"
+              className="text-xs font-semibold text-[#2563EB] hover:underline inline-flex items-center gap-1"
+            >
+              <Server className="w-3.5 h-3.5" />
+              <span>Infrastruktur</span>
+            </Link>
+          </div>
         </div>
       </section>
     </div>

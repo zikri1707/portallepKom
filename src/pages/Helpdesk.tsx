@@ -5,10 +5,12 @@ import {
   INITIAL_DEMO_TICKETS,
 } from '../data/labData';
 import type { HelpdeskTicket } from '../data/labData';
+import { useAuth } from '../context/AuthContext';
 
 const STORAGE_KEY = 'f4112_helpdesk_tickets_id_v1';
 
 export const Helpdesk: React.FC = () => {
+  const { user, canManageStatus } = useAuth();
   const [tickets, setTickets] = useState<HelpdeskTicket[]>(() => {
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
@@ -18,7 +20,7 @@ export const Helpdesk: React.FC = () => {
     }
   });
 
-  const [reporterName, setReporterName] = useState('');
+  const [reporterName, setReporterName] = useState(user?.name || '');
   const [computerNumber, setComputerNumber] = useState('');
   const [category, setCategory] = useState<HelpdeskTicket['category']>('Perangkat Keras Komputer');
   const [priority, setPriority] = useState<HelpdeskTicket['priority']>('P2 – Tinggi');
@@ -335,19 +337,25 @@ export const Helpdesk: React.FC = () => {
                     {t.priority}
                   </td>
                   <td className="px-5 py-3.5 whitespace-nowrap">
-                    <select
-                      value={t.status}
-                      onChange={(e) =>
-                        updateTicketStatus(t.id, e.target.value as HelpdeskTicket['status'])
-                      }
-                      className={`px-2.5 py-1 rounded-full text-xs font-semibold border-0 cursor-pointer ${statusBadge(
-                        t.status
-                      )}`}
-                    >
-                      <option value="Menunggu">Menunggu</option>
-                      <option value="Diproses">Diproses</option>
-                      <option value="Selesai">Selesai</option>
-                    </select>
+                    {canManageStatus ? (
+                      <select
+                        value={t.status}
+                        onChange={(e) =>
+                          updateTicketStatus(t.id, e.target.value as HelpdeskTicket['status'])
+                        }
+                        className={`px-2.5 py-1 rounded-full text-xs font-semibold border-0 cursor-pointer ${statusBadge(
+                          t.status
+                        )}`}
+                      >
+                        <option value="Menunggu">Menunggu</option>
+                        <option value="Diproses">Diproses</option>
+                        <option value="Selesai">Selesai</option>
+                      </select>
+                    ) : (
+                      <span className={`px-2.5 py-1 rounded-full text-xs font-semibold ${statusBadge(t.status)}`}>
+                        {t.status}
+                      </span>
+                    )}
                   </td>
                   <td className="px-5 py-3.5 text-right whitespace-nowrap">
                     <button
@@ -425,22 +433,28 @@ export const Helpdesk: React.FC = () => {
             <div className="flex items-center justify-between pt-3 border-t border-slate-100 gap-3">
               <div className="flex items-center gap-2">
                 <span className="text-xs font-semibold text-slate-500">Status:</span>
-                <select
-                  value={selectedTicket.status}
-                  onChange={(e) =>
-                    updateTicketStatus(
-                      selectedTicket.id,
-                      e.target.value as HelpdeskTicket['status']
-                    )
-                  }
-                  className={`px-3 py-1 rounded-full text-xs font-semibold border-0 cursor-pointer ${statusBadge(
-                    selectedTicket.status
-                  )}`}
-                >
-                  <option value="Menunggu">Menunggu</option>
-                  <option value="Diproses">Diproses</option>
-                  <option value="Selesai">Selesai</option>
-                </select>
+                {canManageStatus ? (
+                  <select
+                    value={selectedTicket.status}
+                    onChange={(e) =>
+                      updateTicketStatus(
+                        selectedTicket.id,
+                        e.target.value as HelpdeskTicket['status']
+                      )
+                    }
+                    className={`px-3 py-1 rounded-full text-xs font-semibold border-0 cursor-pointer ${statusBadge(
+                      selectedTicket.status
+                    )}`}
+                  >
+                    <option value="Menunggu">Menunggu</option>
+                    <option value="Diproses">Diproses</option>
+                    <option value="Selesai">Selesai</option>
+                  </select>
+                ) : (
+                  <span className={`px-3 py-1 rounded-full text-xs font-semibold ${statusBadge(selectedTicket.status)}`}>
+                    {selectedTicket.status}
+                  </span>
+                )}
               </div>
               <button
                 type="button"

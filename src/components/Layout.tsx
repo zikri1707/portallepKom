@@ -3,9 +3,12 @@ import { NavLink, Link, useNavigate } from 'react-router-dom';
 import {
   LayoutDashboard,
   Layers,
+  BookOpen,
+  Clock,
+  HelpCircle,
+  SearchCheck,
   Server,
   Headphones,
-  Clock,
   ShieldCheck,
   Info,
   Menu,
@@ -14,19 +17,30 @@ import {
   Bell,
   ChevronRight,
   ChevronDown,
+  PlusCircle,
+  LogIn,
+  LogOut,
+  UserCircle2,
 } from 'lucide-react';
 import { SERVICES, SURVEY_METADATA } from '../data/labData';
+import { useAuth } from '../context/AuthContext';
 
 interface LayoutProps {
   children: React.ReactNode;
 }
 
-const navItems = [
+const mainNavItems = [
   { to: '/', label: 'Dasbor', icon: LayoutDashboard },
-  { to: '/services', label: 'Katalog Layanan', icon: Layers },
+  { to: '/services', label: 'Kategori Layanan', icon: Layers },
+  { to: '/panduan', label: 'Panduan Pengajuan', icon: BookOpen },
+  { to: '/sla', label: 'SLA & Informasi', icon: Clock },
+  { to: '/faq', label: 'FAQ', icon: HelpCircle },
+  { to: '/lacak', label: 'Lacak Pengajuan', icon: SearchCheck },
+];
+
+const labNavItems = [
   { to: '/infrastructure', label: 'Infrastruktur', icon: Server },
   { to: '/helpdesk', label: 'Helpdesk', icon: Headphones },
-  { to: '/sla', label: 'SLA Layanan', icon: Clock },
   { to: '/security', label: 'Keamanan & Kontinuitas', icon: ShieldCheck },
   { to: '/about', label: 'Tentang Lab', icon: Info },
 ];
@@ -34,9 +48,10 @@ const navItems = [
 export const Layout: React.FC<LayoutProps> = ({ children }) => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [notifOpen, setNotifOpen] = useState(false);
-  const [servicesExpanded, setServicesExpanded] = useState(true);
+  const [servicesExpanded, setServicesExpanded] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const navigate = useNavigate();
+  const { user, logout } = useAuth();
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -64,11 +79,22 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
           </div>
         </div>
 
+        {/* Tombol + Ajukan Layanan di Sidebar */}
+        <div className="px-4 pt-4">
+          <Link
+            to="/ajukan"
+            className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#2563EB] hover:bg-[#06B6D4] hover:text-[#0B1F3A] text-white text-sm font-semibold transition-colors shadow-md"
+          >
+            <PlusCircle className="w-4 h-4" />
+            <span>+ Ajukan Layanan</span>
+          </Link>
+        </div>
+
         <nav className="flex-1 px-3 py-4 space-y-1 overflow-y-auto" aria-label="Navigasi Utama">
           <p className="px-3.5 pb-1 text-[10px] font-semibold uppercase tracking-wider text-slate-400">
-            Menu Utama
+            Layanan Portal
           </p>
-          {navItems.map((item) => {
+          {mainNavItems.map((item) => {
             const Icon = item.icon;
             return (
               <NavLink
@@ -93,7 +119,7 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
           })}
 
           {/* Daftar Layanan Satu per Satu */}
-          <div className="pt-4 mt-3 border-t border-white/10">
+          <div className="pt-2">
             <button
               type="button"
               onClick={() => setServicesExpanded(!servicesExpanded)}
@@ -130,6 +156,32 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
               </div>
             )}
           </div>
+
+          <p className="px-3.5 pt-3 pb-1 text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+            Operasional Lab F4112
+          </p>
+          {labNavItems.map((item) => {
+            const Icon = item.icon;
+            return (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                className={({ isActive }) =>
+                  `flex items-center justify-between px-3.5 py-2 rounded-lg text-sm font-medium transition-all duration-150 ${
+                    isActive
+                      ? 'bg-[#2563EB] text-white shadow-sm'
+                      : 'text-slate-300 hover:bg-white/10 hover:text-white'
+                  }`
+                }
+              >
+                <span className="flex items-center gap-3">
+                  <Icon className="w-4 h-4 shrink-0" />
+                  <span>{item.label}</span>
+                </span>
+                <ChevronRight className="w-3.5 h-3.5 opacity-50" />
+              </NavLink>
+            );
+          })}
         </nav>
 
         <div className="p-3.5 m-3 rounded-xl bg-white/5 border border-white/10 space-y-1 shrink-0">
@@ -145,7 +197,7 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
       {/* Konten Utama */}
       <div className="flex-1 flex flex-col lg:pl-72 min-w-0">
         {/* Top Bar */}
-        <header className="sticky top-0 z-20 h-16 bg-white/95 backdrop-blur border-b border-slate-200 px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
+        <header className="sticky top-0 z-20 h-16 bg-white/95 backdrop-blur border-b border-slate-200 px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 lg:hidden">
             <button
               type="button"
@@ -160,7 +212,7 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
             </Link>
           </div>
 
-          <form onSubmit={handleSearch} className="hidden sm:flex items-center flex-1 max-w-md relative">
+          <form onSubmit={handleSearch} className="hidden md:flex items-center flex-1 max-w-sm relative">
             <Search className="w-4 h-4 text-slate-400 absolute left-3 pointer-events-none" />
             <input
               type="search"
@@ -171,7 +223,50 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
             />
           </form>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3">
+            {/* Tombol + Ajukan Layanan */}
+            <Link
+              to="/ajukan"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#2563EB] text-white text-xs font-semibold hover:bg-[#0B1F3A] transition-colors shadow-sm"
+            >
+              <PlusCircle className="w-3.5 h-3.5" />
+              <span>+ Ajukan Layanan</span>
+            </Link>
+
+            {/* Login / Profil Peran */}
+            {user ? (
+              <div className="flex items-center gap-2 pl-2.5 pr-1.5 py-1 rounded-lg bg-slate-100 border border-slate-200">
+                <UserCircle2 className="w-4 h-4 text-[#2563EB] shrink-0" />
+                <div className="hidden sm:block leading-tight">
+                  <p className="text-[11px] font-bold text-[#0B1F3A]">{user.name}</p>
+                  <p className="text-[10px] font-semibold uppercase text-[#2563EB]">{user.role}</p>
+                </div>
+                <Link
+                  to="/login"
+                  className="px-2 py-1 rounded bg-white text-[11px] font-semibold text-slate-600 hover:text-[#0B1F3A]"
+                >
+                  Ganti
+                </Link>
+                <button
+                  type="button"
+                  onClick={logout}
+                  aria-label="Keluar"
+                  className="p-1 rounded hover:bg-red-100 text-slate-500 hover:text-[#DC2626]"
+                >
+                  <LogOut className="w-3.5 h-3.5" />
+                </button>
+              </div>
+            ) : (
+              <Link
+                to="/login"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-[#0B1F3A] text-xs font-semibold transition-colors"
+              >
+                <LogIn className="w-3.5 h-3.5 text-[#2563EB]" />
+                <span>Login</span>
+              </Link>
+            )}
+
+            {/* Notifikasi */}
             <div className="relative">
               <button
                 type="button"
@@ -179,7 +274,7 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
                 aria-label="Notifikasi"
                 className="relative p-2 rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-[#0B1F3A] transition-colors"
               >
-                <Bell className="w-4.5 h-4.5" />
+                <Bell className="w-4 h-4" />
                 <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[#DC2626]" />
               </button>
 
@@ -210,21 +305,13 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
                 </div>
               )}
             </div>
-
-            <Link
-              to="/helpdesk"
-              className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#2563EB] text-white text-xs font-semibold hover:bg-[#0B1F3A] transition-colors shadow-sm"
-            >
-              <Headphones className="w-3.5 h-3.5" />
-              <span>Laporkan Gangguan</span>
-            </Link>
           </div>
         </header>
 
         {/* Mobile Drawer */}
         {mobileOpen && (
           <div className="lg:hidden bg-[#0B1F3A] text-white px-4 py-3 space-y-1 border-b border-white/10">
-            {navItems.map((item) => {
+            {[...mainNavItems, ...labNavItems].map((item) => {
               const Icon = item.icon;
               return (
                 <NavLink
@@ -233,7 +320,7 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
                   end={item.to === '/' || item.to === '/services'}
                   onClick={() => setMobileOpen(false)}
                   className={({ isActive }) =>
-                    `flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium ${
+                    `flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium ${
                       isActive ? 'bg-[#2563EB] text-white' : 'text-slate-300 hover:bg-white/10'
                     }`
                   }
@@ -253,7 +340,7 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
                   to={`/services/${svc.id}`}
                   onClick={() => setMobileOpen(false)}
                   className={({ isActive }) =>
-                    `flex items-center gap-2 px-3 py-2 rounded-lg text-xs ${
+                    `flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs ${
                       isActive ? 'bg-[#06B6D4]/20 text-[#06B6D4] font-semibold' : 'text-slate-300 hover:bg-white/10'
                     }`
                   }
